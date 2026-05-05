@@ -1,0 +1,174 @@
+{
+  "project": "Deep Learning Systems Portfolio",
+  "modules": [
+    {
+      "idx": 1,
+      "src": "cse_598_assignment1",
+      "folder": "01-classical-ml-foundations",
+      "title": "Classical ML Foundations",
+      "notebook": "assignment.ipynb",
+      "tools": "Python, NumPy, scikit-learn-style workflows",
+      "focus": "Polynomial linear regression, ridge regression, k-fold cross-validation, logistic regression, gradient descent",
+      "results": "Regression and classification pipeline implemented from scratch; note: the uploaded notebook still contains one stale error output and should be rerun before public release.",
+      "functions": [
+        "poly_transform",
+        "lin_reg_obj",
+        "lin_reg_fit",
+        "get_rmse",
+        "ridge_reg_fit",
+        "k_val_ind",
+        "k_fold_cv",
+        "initialize",
+        "sigmoid",
+        "logistic_loss",
+        "grad_fn",
+        "model_fit",
+        "model_predict"
+      ],
+      "interview": [
+        "Why can polynomial features make a linear model fit nonlinear data?",
+        "How does ridge regression reduce overfitting?",
+        "Why should lambda be selected with cross-validation rather than training error?",
+        "Why does logistic regression use sigmoid and binary cross-entropy?",
+        "What changes when optimization uses gradient descent instead of a closed-form solution?"
+      ]
+    },
+    {
+      "idx": 2,
+      "src": "cse_598_assignment2",
+      "folder": "02-neural-network-from-scratch",
+      "title": "Neural Network from Scratch",
+      "notebook": "assignment2.ipynb",
+      "tools": "Python, NumPy, MNIST",
+      "focus": "ReLU, softmax cross-entropy, forward propagation, backpropagation, parameter updates, MNIST classification",
+      "results": "MNIST subset: cost decreased from 2.303 to around 0.158; training accuracy 97.25%; testing accuracy 90.80%.",
+      "functions": [
+        "relu",
+        "relu_der",
+        "linear",
+        "linear_der",
+        "softmax_cross_entropy_loss",
+        "softmax_cross_entropy_loss_der",
+        "initialize_network",
+        "linear_forward",
+        "layer_forward",
+        "multi_layer_forward",
+        "linear_backward",
+        "layer_backward",
+        "multi_layer_backward",
+        "classify",
+        "update_parameters",
+        "multi_layer_network"
+      ],
+      "interview": [
+        "What does PyTorch autograd automate that this module implements manually?",
+        "Why is the derivative of softmax plus cross-entropy commonly simplified to A - Y?",
+        "How do matrix shapes flow through forward and backward propagation?",
+        "Why do gradients need to be averaged over the batch size?",
+        "How would you debug low training accuracy in a neural network?"
+      ]
+    },
+    {
+      "idx": 3,
+      "src": "cse_598_assignment3",
+      "folder": "03-neural-network-optimization",
+      "title": "Neural Network Optimization Techniques",
+      "notebook": "assignment3.ipynb",
+      "tools": "Python, NumPy, MNIST",
+      "focus": "Dropout, batch normalization, mini-batch training, momentum/Adam-style optimization, learning-rate decay",
+      "results": "MNIST full dataset: network reached 96.748% training accuracy and 96.170% testing accuracy.",
+      "functions": [
+        "dropout",
+        "dropout_der",
+        "batchnorm",
+        "batchnorm_der",
+        "initialize_velocity",
+        "initialize_bnorm_params",
+        "update_parameters_with_momentum_Adam",
+        "multi_layer_network",
+        "classify"
+      ],
+      "interview": [
+        "How does inverted dropout behave differently during training and inference?",
+        "What does batch normalization normalize, and why can it stabilize training?",
+        "How does momentum/Adam improve basic gradient descent?",
+        "What is the trade-off between batch size, convergence stability, and compute cost?",
+        "Why can regularization improve test accuracy even if it hurts training accuracy?"
+      ]
+    },
+    {
+      "idx": 4,
+      "src": "cse_598_assignment4",
+      "folder": "04-cnn-image-classification",
+      "title": "CNN Image Classification",
+      "notebook": "assignment4.ipynb",
+      "tools": "Python, PyTorch, CNNs",
+      "focus": "Convolutional layers, batch normalization, ReLU, pooling, fully connected layers, PyTorch training/evaluation loops",
+      "results": "CNN achieved 94.506% train accuracy and 91.000% test accuracy.",
+      "functions": [
+        "Model",
+        "train_model",
+        "evaluate_model"
+      ],
+      "interview": [
+        "Why are CNNs better than fully connected networks for images?",
+        "What does a convolutional filter learn?",
+        "Why use pooling?",
+        "What does the train-test gap suggest about generalization?",
+        "How would you improve 91% test accuracy?"
+      ]
+    },
+    {
+      "idx": 5,
+      "src": "cse_598_assignment5",
+      "folder": "05-gan-image-generation",
+      "title": "GAN Image Generation",
+      "notebook": "assignment5.ipynb",
+      "tools": "Python, PyTorch, GANs",
+      "focus": "Generator, discriminator, binary cross-entropy loss, adversarial training, qualitative image generation",
+      "results": "Trained a GAN with adversarial generator/discriminator losses; generated samples were tracked qualitatively across epochs.",
+      "functions": [
+        "noise",
+        "Generator",
+        "Discriminator",
+        "DLoss",
+        "GLoss"
+      ],
+      "interview": [
+        "What is the objective of the generator?",
+        "What is the objective of the discriminator?",
+        "Why can GAN training be unstable?",
+        "What is mode collapse?",
+        "Why do we detach fake samples when training the discriminator?"
+      ]
+    },
+    {
+      "idx": 6,
+      "src": "cse_598_assignment6",
+      "folder": "06-domain-adversarial-learning",
+      "title": "Domain-Adversarial Neural Network",
+      "notebook": "assignment6.ipynb",
+      "tools": "Python, PyTorch, DANN, domain adaptation",
+      "focus": "Feature extractor, label classifier, domain classifier, gradient reversal, source-to-target transfer",
+      "results": "Source-only model: source test 94.11%, target test 57.17%. With DANN: source test 85.90%, target test 62.09%, improving target-domain generalization by 4.92 percentage points.",
+      "functions": [
+        "FeatureExtractor",
+        "LabelClassifier",
+        "GradReverse",
+        "DomainClassifier",
+        "calc_clf_logits",
+        "src_clf_loss",
+        "evaluate_model",
+        "adjust_lambda",
+        "domain_clf_loss"
+      ],
+      "interview": [
+        "What problem does domain adaptation solve?",
+        "What are source domain and target domain?",
+        "How does a gradient reversal layer work?",
+        "Why is a confused domain classifier useful?",
+        "Why can source accuracy drop while target accuracy improves?"
+      ]
+    }
+  ]
+}
